@@ -1,69 +1,43 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+"use client";
+import dynamic from "next/dynamic";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { carregarFeatures } from "@/lib/geojson";
+
+const Mapa = dynamic(() => import("@/components/Mapa"), { ssr: false });
 
 export default function Home() {
+  const [features, setFeatures] = useState([]);
+
+  useEffect(() => {
+    setFeatures(carregarFeatures());
+  }, []);
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.js</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <main style={{ height: "100dvh", position: "relative" }}>
+      <div style={{ position: "absolute", top: 12, left: 12, zIndex: 1000, background: "#fff", padding: "8px 12px", borderRadius: 8, boxShadow: "0 1px 4px rgba(0,0,0,.2)" }}>
+        <strong>Zela Cidade</strong>
+      </div>
+
+      <Mapa features={features} />
+
+      <Link
+        href="/registrar"
+        style={{
+          position: "absolute", bottom: 24, right: 24, zIndex: 1000,
+          width: 56, height: 56, borderRadius: 28, background: "#111827",
+          color: "#fff", display: "flex", alignItems: "center", justifyContent: "center",
+          fontSize: 28, textDecoration: "none", boxShadow: "0 4px 12px rgba(0,0,0,.3)",
+        }}
+        aria-label="Registrar problema"
+      >
+        +
+      </Link>
+
+      <nav style={{ position: "absolute", bottom: 0, left: 0, right: 0, zIndex: 1000, background: "#fff", display: "flex", borderTop: "1px solid #e5e7eb" }}>
+        <Link href="/" style={{ flex: 1, textAlign: "center", padding: 12 }}>Mapa</Link>
+        <Link href="/lista" style={{ flex: 1, textAlign: "center", padding: 12 }}>Lista</Link>
+      </nav>
+    </main>
   );
 }
